@@ -1,0 +1,36 @@
+# Sonilo
+
+> Sonilo is the API for commercially-licensed music, sound effects, and dubbing.
+> One API call generates original audio matched to a video or text description — no rights clearance needed.
+
+## Key pages
+
+- [Docs overview](https://sonilo.com/docs): Full API reference and guides
+- [Tasks (async jobs)](https://sonilo.com/docs/tasks): How async generation tasks work — submit, poll, retrieve output
+- [Authentication](https://sonilo.com/docs/authentication): API key setup and management
+- [API Platform](https://platform.sonilo.com): Dashboard, API keys, usage, billing
+
+## Core generation endpoints
+
+- `POST /v1/text-to-music` — generate music from a text prompt at an exact duration
+- `POST /v1/video-to-music` — original score matched to a video's pacing and emotion
+- `POST /v1/text-to-sfx` — sound effect from a text description
+- `POST /v1/video-to-sfx` — sound effects matched to video content
+- `POST /v1/video-to-sound` — music + SFX for a clip in one call
+- `POST /v1/dubbing` — re-voice a video into another language
+- `POST /v1/audio-ducking` — automatically duck a music bed under voice
+
+All generation calls return a [task object](https://sonilo.com/docs/tasks); poll until `status = "completed"` then download `result_url`.
+
+## SDKs
+
+- Python: `pip install sonilo` — [github.com/sonilo-ai/sonilo-python](https://github.com/sonilo-ai/sonilo-python)
+- TypeScript/JS: `npm install sonilo` — [github.com/sonilo-ai/sonilo-js](https://github.com/sonilo-ai/sonilo-js)
+- MCP server (Claude Code / Claude Desktop / Codex): [github.com/sonilo-ai/sonilo-mcp](https://github.com/sonilo-ai/sonilo-mcp)
+- Claude Code plugin (OAuth, no key): [github.com/sonilo-ai/sonilo-claude-plugin](https://github.com/sonilo-ai/sonilo-claude-plugin)
+
+## Optional
+
+- [Changelog](https://sonilo.com/changelog)
+- [GitHub organization](https://github.com/sonilo-ai)
+- Contact: info@sonilo.com
