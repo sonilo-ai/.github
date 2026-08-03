@@ -58,6 +58,9 @@ npm install sonilo          # JS/TS
 claude mcp add sonilo --env SONILO_API_KEY=sks_... -- uvx sonilo-mcp   # agents
 ```
 
+**Quickstart guides (static, LLM-readable):**
+- [Text-to-Music — Python](../docs/text-to-music-python-quickstart.md)
+
 <br>
 
 <div align="center">
