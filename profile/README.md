@@ -6,23 +6,31 @@
   <img src="https://sonilo.com/logos/logo_black.png" alt="Sonilo" height="40">
 </picture>
 
-### The API for licensed music and sound
+### AI inference platform that also post-trains custom models
 
-Generate commercially-licensed music, sound effects, and dubbing from text or video — one API call, no clearance headaches.
+Call language, video and audio models through one API, or have an image, video or language model trained on your data and run on dedicated GPUs.
 
-[Website](https://sonilo.com) · [Docs](https://platform.sonilo.com/docs) · [API Platform](https://platform.sonilo.com) · [X / Twitter](https://x.com/Sonilo_music) · [LinkedIn](https://www.linkedin.com/company/sonilo)
+[Website](https://sonilo.com) · [Products](https://sonilo.com/products) · [Sonilo Lab](https://sonilo.com/lab) · [Docs](https://platform.sonilo.com/docs) · [API Platform](https://platform.sonilo.com) · [X / Twitter](https://x.com/Sonilo_music) · [LinkedIn](https://www.linkedin.com/company/sonilo)
 
 </div>
 
 <br>
 
-## Flagship: `video_to_music`
+## What Sonilo does
+
+- **[Sonilo Platform](https://platform.sonilo.com)**: ready-made language, video and audio models through one API, pay per use. [Models and prices](https://platform.sonilo.com/#models)
+- **[Sonilo Lab](https://sonilo.com/lab)**: post-training (fine-tuning included) and dedicated inference for image, video and language models. [How a project runs](https://sonilo.com/lab/docs/post-training)
+- **[Sonilo Sound](https://sonilo.com/sound)**: a web app that adds music and sound effects to your videos.
+
+The repositories here are the SDKs and tools for Sonilo's own audio models, described below.
+
+## Flagship audio endpoint: `video_to_music`
 
 Hand it a finished video, get back an original score matched to the cut — pacing, motion, and emotion drive the composition, and length matches the video exactly. No prompts, no manual syncing.
 
 **[▶ Watch an example](https://github.com/cindyxu1030/sonilo-video-to-music-cookbook/blob/main/assets/demo-trailer.mp4)** — an AI-generated trailer scored entirely by `video_to_music`.
 
-## Everything else the API does
+## Everything else the audio API does
 
 - 🎵 **`text_to_music`** — generate a track from a text description (genre, mood, tempo, instrumentation) at an exact duration.
 - 🔊 **`video_to_sfx` / `text_to_sfx`** — sound effects matched to a video, or generated from a plain-text description.
@@ -50,7 +58,7 @@ Both SDK repos also ship a `sonilo-cli` command (`pip install sonilo-cli` / `npm
 
 ## Get started
 
-Grab an API key from the [API Platform](https://platform.sonilo.com/dashboard/api-keys) — every text/video generation endpoint has free runs to start, no card required.
+Grab an API key from the [API Platform](https://platform.sonilo.com/dashboard/api-keys) — add a card and get $1 in free credit, then pay as you go.
 
 ```bash
 pip install sonilo          # Python
