@@ -13,10 +13,10 @@ minute.
 
 ## Prerequisites
 
-- Python 3.8+
-- A Sonilo API key — grab one free from the
-  [API Platform](https://platform.sonilo.com/dashboard/api-keys) (no credit
-  card required to start; every generation endpoint has free runs).
+- Python 3.9+
+- A Sonilo API key from the
+  [API Platform](https://platform.sonilo.com/dashboard/api-keys). Sign up and
+  get $1 in free credit, then pay as you go.
 - Sufficient account balance for real generation. If your account has no usable
   balance, Sonilo returns **HTTP 402 Payment Required** instead of audio.
 
@@ -35,7 +35,7 @@ pip install sonilo
 ## 2 — Set your API key
 
 ```bash
-export SONILO_API_KEY="sks_..."
+export SONILO_API_KEY="sk-..."
 ```
 
 Keep the key server-side; never expose it to the browser or commit it to
@@ -57,19 +57,19 @@ try:
         prompt="30 second instrumental, no vocals, warm cinematic synths, steady beat",
         duration=30,
     )
-except sonilo.InsufficientBalanceError:
+except sonilo.PaymentRequiredError:
     # HTTP 402 — account has no usable credits.
     print("Generation requires available balance. Add credits at https://platform.sonilo.com/dashboard/billing")
     raise
 
-output_path = "output.mp3"
+output_path = "output.m4a"
 with open(output_path, "wb") as f:
     f.write(track.audio)
 
 # Validate that the file is non-empty.
 file_size = os.path.getsize(output_path)
 if file_size == 0:
-    raise RuntimeError("output.mp3 is empty — generation may have failed silently.")
+    raise RuntimeError("output.m4a is empty — generation may have failed silently.")
 
 print(f"Saved {output_path} ({file_size:,} bytes)")
 ```
